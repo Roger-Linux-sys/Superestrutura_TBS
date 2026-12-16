@@ -21,7 +21,7 @@ Arquitetura híbrida 100% offline para garantir **soberania digital** e **baixa 
    - Motor dedicado a comandos de voz remotos vindos do [[PEARL_RELAY]] (Smartphone).
    - `Vosk` garante resposta instantânea (< 0.5s); com AVX2 e 8 GB no i5-4460, `faster-whisper` leve também é viável se precisar de maior precisão em PT-BR.
 
-## ⚠️ Notas de Latência e Decisões
+## Notas de Latência e Decisões
 - **2026-11-27**: Testes iniciais com Whisper sem modo daemon/otimização resultaram em **10s+ de espera**.
   - *Resolução*: Separação entre `faster-whisper` residente no [[RTBS_APEX]] e `Vosk` leve no [[RTBS_RESTLESS_PULSE]].
   - Relacionado: [[Log Diário - 2026-11-27]]

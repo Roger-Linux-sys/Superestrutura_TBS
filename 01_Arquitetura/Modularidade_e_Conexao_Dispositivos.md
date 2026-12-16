@@ -27,9 +27,7 @@ Cada capacidade é um módulo isolado que conversa apenas por **contrato estáve
 | **Módulo RAG / Memória** | Consulta semântica (`sqlite-vec`) + resurfacing no vault | `POST /memory/query` → top-k trechos + notas |
 | **Módulo Executor** | Executa apenas intents da whitelist no SO local | `jarvis-remote-trigger.sh` / `hyprctl` |
 | **Módulo Guardião** | Ping ICMP + métricas RAM/`zram` + `/healthz` | SQLite `WAL` + limpeza automática |
-| **Módulo `PEARL_HUD`** *(opcional)* | Visualização Canvas 2D (`pretty-events`, MIT) só no `RTBS_APEX` | Consome `GET /events/stream` do `PULSE` |
-
-**Regra de ouro:** Se o módulo de LLM ou o `PEARL_HUD` caírem ou forem desligados, STT, TTS, Executor por whitelist direta e Syncthing **continuam funcionando normalmente**. O `RTBS_RESTLESS_PULSE` permanece 100% headless; toda arte visual roda exclusivamente no `RTBS_APEX`.
+| **Módulo `PEARL_HUD`** *(opcional)* | Visualização Canvas 2D (`pretty-events`, MIT) só no `RTBS_APEX` | Consome `GET /events/stream` do `PULSE` | **Regra de ouro:** Se o módulo de LLM ou o `PEARL_HUD` caírem ou forem desligados, STT, TTS, Executor por whitelist direta e Syncthing **continuam funcionando normalmente**. O `RTBS_RESTLESS_PULSE` permanece 100% headless; toda arte visual roda exclusivamente no `RTBS_APEX`.
 
 ---
 

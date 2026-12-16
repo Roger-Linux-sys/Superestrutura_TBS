@@ -19,11 +19,9 @@ Diretriz obrigatória para garantir que tudo o que for desenvolvido hoje no [[RT
 
 | Caminho | O que fica aqui | Vai no Git? | Vai no Backup/Migração? |
 |---|---|---|---|
-| `/opt/superestrutura/` | Código Python, `requirements.txt`, scripts, templates `systemd` | ✅ Sim | Não (vem do `git clone`) |
-| `/etc/superestrutura/env` | Variáveis locais (IP LAN, portas, API keys, caminhos) | ❌ Nunca | ✅ Sim |
-| `/var/lib/superestrutura/` | Banco SQLite (`WAL`), índice `sqlite-vec`, modelos (`vosk`, `.gguf`), pasta Syncthing | ❌ Não | ✅ Sim (dados vivos) |
-
-> **Regra de código:** Nenhum script pode ter IP, caminho absoluto de usuário (`/home/...`) ou chave hardcoded. Tudo lê `/etc/superestrutura/env`.
+| `/opt/superestrutura/` | Código Python, `requirements.txt`, scripts, templates `systemd` | Sim | Não (vem do `git clone`) |
+| `/etc/superestrutura/env` | Variáveis locais (IP LAN, portas, API keys, caminhos) | Nunca | Sim |
+| `/var/lib/superestrutura/` | Banco SQLite (`WAL`), índice `sqlite-vec`, modelos (`vosk`, `.gguf`), pasta Syncthing | Não | Sim (dados vivos) | > **Regra de código:** Nenhum script pode ter IP, caminho absoluto de usuário (`/home/...`) ou chave hardcoded. Tudo lê `/etc/superestrutura/env`.
 
 ---
 
