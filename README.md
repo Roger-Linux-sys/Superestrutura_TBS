@@ -4,10 +4,8 @@ Infraestrutura distribuída e **100% offline/local** de assistência inteligente
 
 ## Vídeo de Apresentação
 
-![Preview Superestrutura_TBS](assets/preview.gif)
-
-- **[Assistir / baixar vídeo completo com áudio (`assets/superestrutura_tbs_launch.mp4`)](assets/superestrutura_tbs_launch.mp4)** (`1920x1080`, `30 fps`, `32s`, `2.6 MB`)
-- Renderizado localmente com **Remotion** + **FFmpeg** (`-14.0 LUFS`), utilizando síntese de voz 100% offline via **Piper TTS** (`glados-high.onnx`, `en_US`, *voz sintética*).
+<!-- COLE AQUI o link user-attachments/assets/... gerado ao arrastar assets/superestrutura_tbs_launch.mp4 no editor do GitHub -->
+- **[assets/superestrutura_tbs_launch.mp4](assets/superestrutura_tbs_launch.mp4)** (`1920x1080`, `30 fps`, `32s`, `2.6 MB`) — *Renderizado localmente com Remotion + FFmpeg (`-14.0 LUFS`), voz sintética offline via Piper TTS (`glados-high.onnx`, `en_US`).*
 
 ## Arquitetura dos Nós
 - **`RTBS_APEX`:** Estação principal (Arch Linux + Hyprland 0.57 Lua, PipeWire) — STT residente (`faster-whisper`), TTS (`piper-tts` + `pw-play`) e painel visual `PEARL_HUD`.
