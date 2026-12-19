@@ -3,7 +3,10 @@
 Infraestrutura distribuída e **100% offline/local** de assistência inteligente por voz, telemetria e automação em Linux, construída com foco em **soberania digital**, **modularidade** e **hardware reaproveitado**.
 
 ## Vídeo de Apresentação
-- **[Assistir / baixar `assets/superestrutura_tbs_launch.mp4`](assets/superestrutura_tbs_launch.mp4)** (`1920x1080`, `30 fps`, `32s`, `2.6 MB`)
+
+![Preview Superestrutura_TBS](assets/preview.gif)
+
+- **[Assistir / baixar vídeo completo com áudio (`assets/superestrutura_tbs_launch.mp4`)](assets/superestrutura_tbs_launch.mp4)** (`1920x1080`, `30 fps`, `32s`, `2.6 MB`)
 - Renderizado localmente com **Remotion** + **FFmpeg** (`-14.0 LUFS`), utilizando síntese de voz 100% offline via **Piper TTS** (`glados-high.onnx`, `en_US`, *voz sintética*).
 
 ## Arquitetura dos Nós
