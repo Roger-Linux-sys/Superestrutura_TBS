@@ -44,9 +44,7 @@ Lista de peças e estimativa de custo no Brasil para evoluir o [[RTBS_RESTLESS_P
 |---|---|---:|
 | **1. Funcional "Raiz"** | Mini PC i5 usado + Switch Gigabit + Cabos Cat6 + iClamper | **R$ 840 a R$ 1.480** |
 | **2. Mini-Rack Completo** | Tudo acima + Mini-Rack 10" (3D/nacional) + Nobreak 600VA | **R$ 1.390 a R$ 2.480** |
-| **3. Mini-Rack "Vitrine"** | Tudo acima + Rack metálico importado + Telinha LCD 7" | **R$ 2.040 a R$ 3.380** |
-
----
+| **3. Mini-Rack "Vitrine"** | Tudo acima + Rack metálico importado + Telinha LCD 7" | **R$ 2.040 a R$ 3.380** | ---
 
 > **Atualização (2026-12-16):** O servidor principal foi atualizado a **custo R$ 0** com a aquisição de um **Desktop Intel Core i5-4460 + 8 GB DDR3 dual-channel + HD 256 GB**. A lista abaixo permanece como referência caso no futuro você queira compactar o desktop para um Mini-Rack 10" com Nobreak.
 

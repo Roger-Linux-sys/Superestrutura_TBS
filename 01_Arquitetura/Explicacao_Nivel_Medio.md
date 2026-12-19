@@ -22,9 +22,7 @@ Documento pensado para quem já conhece noções de Linux, redes locais, APIs e 
 | [[RTBS_APEX]] | IdeaPad 1 (i3-1215U, 12 GB RAM) — Arch Linux + Hyprland 0.57 (Lua) | Captura de áudio local (`faster-whisper`), síntese de voz (`Piper` + `pw-play`), controle de janelas (`hyprctl`) e painel visual (`PEARL_HUD`). |
 | [[RTBS_RESTLESS_PULSE]] | Desktop (i5-4460, 8 GB DDR3, HD 256 GB) — Debian 12 Headless | Servidor central 24/7 no cabo Gigabit: API `FastAPI`, `Vosk` (áudio do celular), LLM `Qwen3-4B-Instruct-2507`, RAG (`sqlite-vec`), `SQLite` de telemetria e hub `Syncthing`. |
 | [[PEARL_RELAY]] | Android (Termux + Syncthing) | Satélite móvel para comandos remotos fora de casa e sincronização de notas/fotos. |
-| `PEARL_ARRAY` | Vault Obsidian (`~/JARVIS-Vault`) | Base de conhecimento, tarefas diárias e documentação sincronizada entre os 3 nós. |
-
-*(O notebook Celeron 2 GB antigo está com papel em definição — provável espelho de backup ou ambiente de testes).*
+| `PEARL_ARRAY` | Vault Obsidian (`~/JARVIS-Vault`) | Base de conhecimento, tarefas diárias e documentação sincronizada entre os 3 nós. | *(O notebook Celeron 2 GB antigo está com papel em definição — provável espelho de backup ou ambiente de testes).*
 
 ---
 

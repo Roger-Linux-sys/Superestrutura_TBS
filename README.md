@@ -1,6 +1,14 @@
+
+
+
+
 # ⨂ Superestrutura_TBS ⨂
 
 Infraestrutura distribuída e **100% offline/local** de assistência inteligente por voz, telemetria e automação em Linux, construída com foco em **soberania digital**, **modularidade** e **hardware reaproveitado**.
+
+## Vídeo de Apresentação
+https://github.com/user-attachments/assets/4e80eae7-674e-4631-9940-4908b5dd2c12
+- **[assets/superestrutura_tbs_launch.mp4](assets/superestrutura_tbs_launch.mp4)** (`1920x1080`, `30 fps`, `32s`, `2.6 MB`) — *Renderizado localmente com Remotion + FFmpeg (`-14.0 LUFS`), voz sintética offline via Piper TTS (`glados-high.onnx`, `en_US`).*
 
 ## Arquitetura dos Nós
 - **`RTBS_APEX`:** Estação principal (Arch Linux + Hyprland 0.57 Lua, PipeWire) — STT residente (`faster-whisper`), TTS (`piper-tts` + `pw-play`) e painel visual `PEARL_HUD`.
