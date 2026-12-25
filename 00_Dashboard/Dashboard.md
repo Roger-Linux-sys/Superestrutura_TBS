@@ -42,7 +42,7 @@ Painel unificado da **⨂ Superestrutura_TBS ⨂**, organizado em camadas indepe
 ## 03_Servicos (Módulos e Portabilidade)
 - [[Padrao_Portabilidade_Servidor]]: Separação `/opt` + `/etc` + `/var/lib`, `install.sh` e migração limpa.
 - [[Voz & STT]]: Pipeline híbrido de transcrição offline (`faster-whisper` no APEX + `Vosk` no servidor).
-- [[Síntese de Voz]]: Persona auditiva (`JARVIS` via Piper TTS `jarvis-high.onnx` + `pw-play` em streaming).
+- [[Síntese de Voz]]: Persona auditiva (`JARVIS` via Piper TTS `glados-high.onnx` + `pw-play` em streaming).
 - [[Guardião de Rede]]: Monitoramento ICMP, RAM/`zram` e retenção automática no SQLite WAL.
 - [[Cofre de Backups]]: Sincronização Syncthing sem conflitos (`.stignore` + Trash Can).
 

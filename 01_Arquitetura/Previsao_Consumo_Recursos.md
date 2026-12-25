@@ -53,7 +53,7 @@ Estimativa detalhada do quanto cada serviço da **⨂ Superestrutura_TBS ⨂** c
 | Componente | Consumo Estimado | Observação |
 |---|---:|---|
 | `faster-whisper` (`small`, `int8`, daemon residente) | ~1.500 MB (1,5 GB) | Fica carregado para responder em < 1,5s |
-| `piper-tts` (`jarvis-high.onnx` pré-aquecido) | ~150–250 MB | Residente para áudio em ~150–200ms |
+| `piper-tts` (`glados-high.onnx` pré-aquecido) | ~150–250 MB | Residente para áudio em ~150–200ms |
 | `PEARL_HUD` (`pretty-events` otimizado, só quando aberto) | ~80–150 MB | 0 MB quando a janela está fechada |
 | Tailscale + Syncthing + Hyprland | ~100–200 MB | Uso leve em background |
 | **Total adicionado pela Superestrutura** | **~1,85 a 2,10 GB** | |
@@ -62,7 +62,7 @@ Estimativa detalhada do quanto cada serviço da **⨂ Superestrutura_TBS ⨂** c
 | Item | Espaço Consumido |
 |---|---:|
 | `faster-whisper` (`small` int8) + venv dedicado | ~0,8 – 1,2 GB |
-| `piper-tts` + `jarvis-high.onnx` + `.onnx.json` (já instalado) | ~0,2 – 0,3 GB |
+| `piper-tts` + `glados-high.onnx` + `.onnx.json` (já instalado) | ~0,2 – 0,3 GB |
 | `PEARL_HUD` (`pretty-events` build estático) | ~5 MB |
 | Vault Obsidian (`~/JARVIS-Vault`) | ~0,1 – 0,5 GB |
 | **Total ocupado pelos módulos da Superestrutura** | **~1,2 – 2,0 GB** | ---

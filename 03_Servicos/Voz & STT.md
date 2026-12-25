@@ -2,7 +2,7 @@
 tipo: servico
 modulo: STT
 engine: faster-whisper (RTBS_APEX) + Vosk (RTBS_RESTLESS_PULSE)
-soberania: 100% offline
+soberania: processamento 100% local
 tags:
   - servico
   - voz
@@ -10,7 +10,7 @@ tags:
 
 # Serviço: Voz & STT (Speech-to-Text)
 
-Arquitetura híbrida 100% offline para garantir **soberania digital** e **baixa latência (< 1.5s)** respeitando o limite físico de cada nó.
+Arquitetura híbrida com processamento 100% local para garantir **soberania digital** e **baixa latência (< 1.5s)** respeitando o limite físico de cada nó. *(Nota: o acesso remoto via Tailscale depende do serviço de coordenação deles.)*
 
 ## Divisão de Motores
 1. **[[RTBS_APEX]] (IdeaPad / i3-1215U) → `faster-whisper` (Daemon Residente)**:

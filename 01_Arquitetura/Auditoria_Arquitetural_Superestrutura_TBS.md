@@ -21,7 +21,7 @@ Resumo operacional consolidado para o cofre [[Dashboard|PEARL_ARRAY]]. O relató
 
 ### [[RTBS_APEX]] (i3-1215U, 12GB DDR4, AVX2, Arch + Hyprland 0.57 Lua)
 - **STT (`faster-whisper`):** Daemon residente via FastAPI (`compute_type="int8"`, `beam_size=1`, `cpu_threads=4`, `vad_filter=True` com Silero VAD nativo). Consome **~1.5 GB RAM** e derruba a latência de 10s+ para **< 1.5s** em falas curtas. Ver [[Voz & STT]].
-- **TTS (`piper-tts` + `pw-play`):** Daemon com `PiperVoice.load()` pré-aquecido no boot e streaming raw PCM (`s16le`, `22050Hz`) direto para `pw-play`. Primeira sílaba em **~150–200ms**. Respostas sempre em inglês (`jarvis-high.onnx`). Ver [[Síntese de Voz]].
+- **TTS (`piper-tts` + `pw-play`):** Daemon com `PiperVoice.load()` pré-aquecido no boot e streaming raw PCM (`s16le`, `22050Hz`) direto para `pw-play`. Primeira sílaba em **~150–200ms**. Respostas sempre em inglês (`glados-high.onnx`). Ver [[Síntese de Voz]].
 - **Execução Remota Segura:** Chave SSH `ed25519` do servidor restrita em `authorized_keys` com `restrict,command="/usr/local/bin/jarvis-remote-trigger.sh"` (sem shell interativo, apenas comandos `hyprctl` pré-aprovados).
 
 ### [[RTBS_RESTLESS_PULSE]] (Desktop i5-4460 AVX2, 8GB DDR3 dual-channel, HD 256GB, Debian headless)
@@ -31,8 +31,8 @@ Resumo operacional consolidado para o cofre [[Dashboard|PEARL_ARRAY]]. O relató
   - *Nota:* Se rodar em fallback no notebook Celeron legado (sem AVX2, 2 GB), usar `Qwen 0.5B` compilado com `-DGGML_NATIVE=OFF -DGGML_AVX2=OFF` e `MemoryMax=950M`.
 - **RAG Enxuto:** `sqlite-vec` (~15 MB) + `fastembed` (`BAAI/bge-small-en-v1.5`, ~90 MB) indexando a spec Lua do Hyprland 0.57 e o catálogo YAML de ferramentas (3 níveis: `free`, `voice_confirm`, `blocked`).
 - **Proteção contra Queda de Energia (desktop sem nobreak + HD 256 GB):**
-  - Validar saúde física com `smartctl -H /dev/sda` antes de subir 24/7.
-  - `/etc/fstab` com `data=ordered,barrier=1,errors=remount-ro` + `hdparm -W 0 /dev/sda`.
+  - Validar saúde física com `smartctl -H` no disco raiz detectado com `lsblk` antes de subir 24/7.
+  - `/etc/fstab` com `data=ordered,barrier=1,errors=remount-ro` + `hdparm -W 0` *(não aplicado nesta versão)*.
   - SQLite em `journal_mode=WAL`, `synchronous=NORMAL`, `busy_timeout=5000`, writer único via `queue.Queue` e checkpoint periódico a cada 15 min. Ver [[Guardião de Rede]].
 
 ### [[PEARL_RELAY]] (Android + Termux + Syncthing)
@@ -48,7 +48,7 @@ Resumo operacional consolidado para o cofre [[Dashboard|PEARL_ARRAY]]. O relató
 ---
 
 ## 3. Ordem de Implementação (10 Fases)
-1. Base do `RTBS_RESTLESS_PULSE` (Debian no Desktop i5-4460, `smartctl -H`, Tailscale + IP fixo LAN/mDNS, `ext4` seguro, `hdparm -W 0`, `zram`).
+1. Base do `RTBS_RESTLESS_PULSE` (Debian no Desktop i5-4460, `smartctl -H` no disco raiz detectado com `lsblk`, Tailscale + IP fixo LAN/mDNS, `ext4` seguro, `hdparm -W 0` *(não aplicado nesta versão)*, `zram`).
 2. Vosk no servidor (`/relay/transcribe` com `run_in_threadpool`, `OOMScoreAdjust=-500`).
 3. SQLite WAL + `/healthz` + `GET /events/stream` + daemon ICMP + timer de checkpoint e purge automático de logs (>14 dias).
 4. Compilação nativa do `llama.cpp` (com AVX2) + `Qwen3-4B-Instruct-2507` (`Q4_0`, `--slot-save-path`, sem `<think>`).
