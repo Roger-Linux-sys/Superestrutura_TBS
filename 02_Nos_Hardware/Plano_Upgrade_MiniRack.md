@@ -49,5 +49,5 @@ Lista de peças e estimativa de custo no Brasil para evoluir o [[RTBS_RESTLESS_P
 > **Atualização (2026-12-16):** O servidor principal foi atualizado a **custo R$ 0** com a aquisição de um **Desktop Intel Core i5-4460 + 8 GB DDR3 dual-channel + HD 256 GB**. A lista abaixo permanece como referência caso no futuro você queira compactar o desktop para um Mini-Rack 10" com Nobreak.
 
 ## 3. Passo Intermediário Barato (Se Quiser Melhorar Antes de Um Mini-Rack)
-- **Cabo de rede direto** do desktop `i5-4460` no roteador já resolve a rede sem precisar comprar switch se houver porta livre no roteador (ou switch Gigabit ~R$ 90 se faltarem portas).
+- **Plano futuro — cabo de rede direto** do desktop `i5-4460` no roteador (hoje o servidor usará Wi-Fi nativo; Ethernet cabeada fica para o futuro) já resolve a rede sem precisar comprar switch se houver porta livre no roteador (ou switch Gigabit ~R$ 90 se faltarem portas).
 - Seguir o [[Padrao_Portabilidade_Servidor]] desde o dia 1 para migrar tudo em menos de 30 minutos em qualquer troca futura.

@@ -18,7 +18,7 @@ Referência técnica completa para engenheiros/avaliadores: decisões de baixo n
 
 ## 1. Topologia de Hardware e Restrições Físicas
 
-### `RTBS_RESTLESS_PULSE` (Desktop i5-4460 Haswell, 4C/4T, AVX2/FMA, 8 GB DDR3-1600 Dual-Channel, HD 256 GB SATA, Debian 12 Headless)
+### `RTBS_RESTLESS_PULSE` (Desktop i5-4460 Haswell, 4C/4T, AVX2/FMA, 8 GB DDR3-1600 Dual-Channel, HD 256 GB SATA, Debian 13 Headless)
 - **Gargalo dominante de inferência:** largura de banda de RAM em CPU-only. DDR3-1600 dual-channel entrega **~15–20 GB/s reais** (~25,6 GB/s teóricos). Pela aproximação $\text{tok/s} \approx \frac{\text{Banda}_{\text{GB/s}}}{\text{Pesos}_{\text{GB}}}$:
   - `Qwen3-4B-Instruct-2507` em `Q4_0` (`2.38 GB`, com *online repacking* AVX2 no `llama.cpp`) ou `Q4_K_M` (`2.50 GB`) atinge **~6–8,5 tok/s** em decode e **~3,67 GiB** totais de RAM com `-c 8192 -ctk q8_0 -ctv q8_0`.
   - Mantém **~3,5–4,0 GB livres** para Debian (~400 MB), `Vosk` (~300 MB), `sqlite-vec` + `fastembed` (`bge-small-en-v1.5`, ~120 MB), `FastAPI` e `Syncthing`.
@@ -28,14 +28,14 @@ Referência técnica completa para engenheiros/avaliadores: decisões de baixo n
 
 ### `RTBS_APEX` (Lenovo IdeaPad 1, i3-1215U 2P+4E AVX2, 12 GB DDR4, Arch Linux, Hyprland 0.57 Lua nativa, PipeWire)
 - **STT residente:** `faster-whisper` (`small`, `compute_type="int8"`, `beam_size=1`, `cpu_threads=4`, `vad_filter=True` via Silero VAD nativo em CTranslate2). Elimina cold-start de 10s+ mantendo ~1,5 GB em RAM com latência **< 1,5s**.
-- **TTS em streaming:** `piper-tts` (`jarvis-high.onnx`, `en_GB`, `22050Hz`) pré-aquecido via `PiperVoice.load()` + chunking por pontuação direto para `pw-play` (`s16le`, mono) via stdin pipe (**~150–200 ms** até o primeiro fonema).
+- **TTS em streaming:** `piper-tts` (`glados-high.onnx`, `en_US`, `22050Hz`) pré-aquecido via `PiperVoice.load()` + chunking por pontuação direto para `pw-play` (`s16le`, mono) via stdin pipe (**~150–200 ms** até o primeiro fonema).
 - **Observabilidade (`PEARL_HUD`):** fork otimizado do `MoulikRT/pretty-events` (MIT, Canvas 2D puro). Remove `drawFinish()` (`globalCompositeOperation='overlay'` por pixel), limita pool de partículas, move painéis estáticos para CSS Grid `1px` (update a 4 Hz) e consome `GET /events/stream` (SSE) — custo de **0 MB** no servidor quando fechado.
 
 ---
 
 ## 2. Concorrência, Armazenamento e Resiliência
 - **SQLite `WAL`:** `PRAGMA journal_mode=WAL; synchronous=NORMAL; busy_timeout=5000;` com padrão *single-writer* via `queue.Queue` dedicada (para o daemon ICMP/telemetria) e conexões *read-only* (`PRAGMA quick_check` no `/healthz` e leituras do briefing) — elimina `SQLITE_BUSY`. Retenção automática de 14 dias + `wal_checkpoint(TRUNCATE)` periódico.
-- **Proteção de disco sem UPS/bateria (desktop + HD 256 GB):** `smartctl -H` na validação inicial, `/etc/fstab` com `data=ordered,barrier=1,errors=remount-ro`, `hdparm -W 0 /dev/sda` (desabilita write cache volátil), `zram` (`zstd`) + `MemoryMax` / `OOMScoreAdjust=-500` nos units `systemd`.
+- **Proteção de disco sem UPS/bateria (desktop + HD 256 GB):** `smartctl -H` no disco raiz detectado com `lsblk` na validação inicial, `/etc/fstab` com `data=ordered,barrier=1,errors=remount-ro`, `hdparm -W 0` *(não aplicado nesta versão)*, `zram` (`zstd`) + `MemoryMax` / `OOMScoreAdjust=-500` nos units `systemd`.
 - **Dual-path de rede (Tailscale + LAN Fallback):** NAT traversal via UDP 41641 com fallback automático DERP TCP 443 fora de casa; se a WAN cair, clientes tentam Tailscale (`1.5s` connect-timeout) e caem para IP fixo LAN / `.local` (`avahi-daemon`).
 - **Portabilidade (`/opt` vs `/etc` vs `/var/lib`):** código versionado em `/opt/superestrutura/`, segredos/env em `/etc/superestrutura/env` + `devices.yaml`, estado vivo e modelos em `/var/lib/superestrutura/`. Script `install.sh` detecta `avx2` em `/proc/cpuinfo` para compilar `llama.cpp` com ou sem flags vetoriais.
 

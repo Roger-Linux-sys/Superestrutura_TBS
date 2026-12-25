@@ -61,7 +61,11 @@ Qualquer novo dispositivo (celular `PEARL_RELAY`, tablet, outro notebook, futuro
 
 ---
 
-## 4. Contratos Fechados (Especificação v1)
+## 4. Contratos Fechados — Contrato v1 (alvo)
+
+> **Estado no kit de deploy v0 (`~/superestrutura-deploy`, fora do repo e não testado no hardware):**
+> - `GET /healthz` é público e devolve `{"status": "ok", "node": "RTBS_RESTLESS_PULSE", "db_mode": "..."}`.
+> - `POST /intent` exige `X-JARVIS-Key`, recebe `device_id` e `text`, e atua como stub devolvendo `{"status": "stub_v0", "permission": "free", "reply": "..."}`.
 
 ### 4.1 Contratos HTTP / JSON (Pydantic)
 Toda comunicação entre nós exige os headers `X-JARVIS-Key` e `X-Device-ID`.
@@ -83,7 +87,7 @@ Toda comunicação entre nós exige os headers `X-JARVIS-Key` e `X-Device-ID`.
 {
   "text": "abre o terminal",
   "device_id": "pearl_relay"
-}q
+}
 
 // Saída 200 OK (validada por Pydantic antes de executar)
 {
@@ -169,27 +173,28 @@ devices:
 Mudar de máquina (ex.: Desktop i5-4460 8 GB + HD 256 GB → futuro upgrade, ou fallback no Celeron) exige alterar apenas este arquivo e rodar `install.sh`:
 
 ```dotenv
-# Rede (Tailscale primário + fallback automático para LAN)
-TAILSCALE_HOST=rtbs-restless-pulse
-LAN_FALLBACK_IP=192.168.1.50
-API_PORT=8080
+# Copiado para /etc/superestrutura/env pelo install.sh (nunca versionar com chaves reais)
+JARVIS_USER=jarvis
+JARVIS_HOST=0.0.0.0
+JARVIS_PORT=8080
+JARVIS_API_KEY=CHANGE_ME_ON_INSTALL
 
-# Caminhos portáveis
-CODE_DIR=/opt/superestrutura
 DATA_DIR=/var/lib/superestrutura
+DB_PATH=/var/lib/superestrutura/db/superestrutura.db
+DB_RETENTION_DAYS=14
 
-# Modelos (i5-4460 8GB dual-channel: Qwen3-4B-Instruct-2507 residente sem <think>)
-STT_ENGINE=vosk
+LLAMA_HOST=127.0.0.1
+LLAMA_PORT=8081
+LLAMA_MODEL_NAME=Qwen3-4B-Instruct-2507-Q4_0.gguf
+LLAMA_MODEL_PATH=/var/lib/superestrutura/models/Qwen3-4B-Instruct-2507-Q4_0.gguf
+LLAMA_MODEL_URL=https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_0.gguf
+LLAMA_CTX=8192
+LLAMA_THREADS=3
+LLAMA_SLOT_DIR=/var/lib/superestrutura/llama-slots
+
+VOSK_MODEL_NAME=vosk-model-small-pt-0.3
 VOSK_MODEL_PATH=/var/lib/superestrutura/models/vosk-model-small-pt-0.3
-LLM_MODEL_PATH=/var/lib/superestrutura/models/qwen3-4b-instruct-2507-q4_0.gguf
-LLM_CTX_SIZE=8192
-LLM_KV_TYPE=q8_0
-LLM_REASONING=off
-LLM_IDLE_TIMEOUT_SEC=0
-
-# Telemetria e retenção
-SQLITE_PATH=/var/lib/superestrutura/telemetry.db
-LOG_RETENTION_DAYS=14
+VOSK_MODEL_URL=https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip
 ```
 
 ---
