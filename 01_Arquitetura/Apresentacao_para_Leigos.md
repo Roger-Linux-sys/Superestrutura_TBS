@@ -11,7 +11,7 @@ tags:
 # ⨂ Superestrutura_TBS ⨂ — Explicação Simples (Para Leigos)
 
 ## O que é este projeto em uma frase?
-É um **assistente pessoal por voz (inspirado no JARVIS)** que roda **100% dentro dos meus próprios aparelhos**, sem depender de nuvem comercial e sem enviar áudio, fotos ou anotações para empresas como Google, Amazon ou OpenAI.
+É um **assistente pessoal por voz (inspirado na GlaDOS)** que roda **100% dentro dos meus próprios aparelhos**, sem depender de nuvem comercial e sem enviar áudio, fotos ou anotações para empresas como Google, Amazon ou OpenAI.
 
 ---
 
@@ -26,7 +26,7 @@ tags:
 Em vez de comprar equipamentos caros, o projeto reaproveita o hardware que eu já tenho em casa, dividindo cada tarefa pelo ponto forte de cada máquina:
 
 1. **O Notebook Principal (`RTBS_APEX` — meu computador de uso diário)**
-   - **O que ele faz:** É quem me escuta quando estou na mesa, transforma minha fala em texto em menos de 1,5 segundo, fala as respostas com a voz em inglês do JARVIS e exibe o painel visual animado (`PEARL_HUD`) mostrando o sistema vivo.
+   - **O que ele faz:** É quem me escuta quando estou na mesa, transforma minha fala em texto em menos de 1,5 segundo, fala as respostas com a voz da GlaDOS e exibe o painel visual animado (`PEARL_HUD`) mostrando o sistema vivo.
 
 2. **O Computador Servidor 24h (`RTBS_RESTLESS_PULSE` — desktop i5-4460)**
    - **O que ele faz:** Fica ligado no cabo de rede o dia inteiro sem monitor. Ele guarda minhas anotações e fotos, recebe comandos enviados pelo celular quando estou fora (como na escola), monitora se a internet de casa está funcionando e roda a inteligência artificial local (`Qwen3-4B`) para entender pedidos mais complexos.
